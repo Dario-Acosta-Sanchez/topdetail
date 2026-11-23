@@ -724,6 +724,14 @@ html:not(.show-pending) .pending { display: none !important; }
 .claim { font: 800 21px/1.12 var(--display) !important; font-stretch: 125% !important; text-transform: uppercase; color: var(--ink) !important; margin-bottom: 12px !important; }
 .claim.sm { font-size: 16px !important; }
 .values { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* Fotos reales del 23-11: certificados y fachada */
+.certs, .fachada { position: relative; margin: 12px 0 0; border-radius: var(--r); overflow: hidden; background: #111; border: 1px solid var(--line); }
+.certs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 40%; display: block; }
+.certs figcaption { display: grid; gap: 4px; padding: 12px 14px 14px; font-size: 13px; line-height: 1.35; color: rgba(255,255,255,.78); }
+.certs figcaption b { font: 800 12px/1.2 var(--display); font-stretch: 125%; text-transform: uppercase; color: var(--red-ink); margin-bottom: 2px; }
+.fachada { margin: 0 0 12px; }
+.fachada img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; display: block; }
+.fachada figcaption { position: absolute; inset: auto 0 0; padding: 26px 12px 10px; font-size: 12px; font-weight: 600; background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0)); }
 .values div { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: rgba(255,255,255,.03); }
 .values b { display: block; font: 800 12px/1.2 var(--display); font-stretch: 125%; text-transform: uppercase; color: var(--red-ink); margin-bottom: 3px; }
 .values span { font-size: 13px; line-height: 1.35; color: rgba(255,255,255,.72); }
@@ -1558,7 +1566,7 @@ html:not(.show-pending) .pending { display: none !important; }
         <h2 id="sheet-t">Top <span class="k">Detail</span></h2>
         <button class="btn close" id="sheet-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
-      <div class="hero" data-tab="nosotros" data-o="0" style="--bg:url(img/real_taller_suv.webp)"><p class="tagline">Centro detailing profesional · Cuidado · Corrección · Protección · Seguimiento</p><b>Top Detail <span class="k">Garage</span></b><span>Fernán Núñez · Córdoba</span><button class="btn demo-btn" id="demo-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Ver cómo funciona</button></div>
+      <div class="hero" data-tab="nosotros" data-o="0" style="--bg:url(img/real_cabina_glc.webp); background-position: center 82%"><p class="tagline">Centro detailing profesional · Cuidado · Corrección · Protección · Seguimiento</p><b>Top Detail <span class="k">Garage</span></b><span>Fernán Núñez · Córdoba</span><button class="btn demo-btn" id="demo-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Ver cómo funciona</button></div>
 
       <section data-tab="nosotros" data-o="1">
         <h3 class="reveal"><small>El taller</small>Nuestra <b>filosofía.</b></h3>
@@ -1570,6 +1578,14 @@ html:not(.show-pending) .pending { display: none !important; }
           <div class="reveal"><b>Productos premium</b><span>Las mejores marcas del mercado.</span></div>
           <div class="reveal"><b>Seguimiento</b><span>Tu vehículo, siempre bajo control.</span></div>
         </div>
+        <figure class="certs reveal">
+          <img src="img/real_certificados.webp" alt="Certificados de formación colgados en la pared del taller" loading="lazy">
+          <figcaption><b>Formación certificada</b>
+            <span>FX Protect · instalador autorizado de recubrimientos cerámicos</span>
+            <span>ZviZZer Thermo Technology · sistema de pulido</span>
+            <span>Curso de detailing: limpieza integral y pulido</span>
+          </figcaption>
+        </figure>
       </section>
 
       <section data-tab="nosotros" data-o="2">
@@ -1587,15 +1603,26 @@ html:not(.show-pending) .pending { display: none !important; }
         <h3 class="reveal"><small>Galería</small>Trabajos <b>reales.</b></h3>
         <p>Así trabajamos en el taller, coche a coche.</p>
         <div class="gal rail">
-          <figure><img src="img/real_taller_suv.webp" alt="El taller, con su iluminación hexagonal" loading="lazy"><figcaption>El taller, con su iluminación hexagonal</figcaption></figure>
-          <figure><img src="img/real_taller_audi_tt.webp" alt="Audi TT recién terminado en el taller" loading="lazy"><figcaption>Audi TT recién terminado en el taller</figcaption></figure>
+          <figure><img src="img/real_cabina_glc.webp" alt="La cabina nueva, con su iluminación hexagonal" loading="lazy"><figcaption>La cabina nueva, con su iluminación hexagonal</figcaption></figure>
+          <figure><img src="img/real_cabina_clase_c.webp" alt="Mercedes Clase C listo para salir de la cabina" loading="lazy"><figcaption>Mercedes Clase C listo para salir de la cabina</figcaption></figure>
+          <figure><img src="img/real_bmw_x5m_luces.webp" alt="BMW M bajo la luz de la cabina" loading="lazy"><figcaption>BMW M bajo la luz de la cabina</figcaption></figure>
+          <figure><img src="img/real_bmw_x5m_asientos.webp" alt="Asientos de cuero del BMW M, limpios e hidratados" loading="lazy"><figcaption>Asientos de cuero del BMW M, limpios e hidratados</figcaption></figure>
+          <figure><img src="img/real_bmw_x5m_interior.webp" alt="Interior completo del BMW M" loading="lazy"><figcaption>Interior completo del BMW M</figcaption></figure>
+          <figure><img src="img/real_volvo_frontal.webp" alt="Frontal de Volvo recién pulido" loading="lazy"><figcaption>Frontal de Volvo recién pulido</figcaption></figure>
+          <figure><img src="img/real_entrada_gle.webp" alt="Mercedes GLE en la puerta del taller" loading="lazy"><figcaption>Mercedes GLE en la puerta del taller</figcaption></figure>
+          <figure><img src="img/real_entrada_macan.webp" alt="Porsche Macan entrando al taller" loading="lazy"><figcaption>Porsche Macan entrando al taller</figcaption></figure>
+          <figure><img src="img/real_mercedes_interior.webp" alt="Interior de Mercedes, salpicadero y consola" loading="lazy"><figcaption>Interior de Mercedes, salpicadero y consola</figcaption></figure>
+          <figure><img src="img/real_porsche_interior.webp" alt="Puesto de conducción de Porsche" loading="lazy"><figcaption>Puesto de conducción de Porsche</figcaption></figure>
+          <figure><img src="img/real_volvo_interior.webp" alt="Interior de Volvo en cuero beige" loading="lazy"><figcaption>Interior de Volvo en cuero beige</figcaption></figure>
+          <figure><img src="img/real_audi_consola.webp" alt="Consola de Audi limpia y protegida" loading="lazy"><figcaption>Consola de Audi limpia y protegida</figcaption></figure>
+          <figure><img src="img/real_mercedes_volante.webp" alt="Interior de Mercedes, volante y salpicadero" loading="lazy"><figcaption>Interior de Mercedes, volante y salpicadero</figcaption></figure>
+          <figure><img src="img/real_mercedes_clase_a.webp" alt="Mercedes Clase A, interior terminado" loading="lazy"><figcaption>Mercedes Clase A, interior terminado</figcaption></figure>
           <figure><img src="img/real_trabajo_audi_tt_interior.webp" alt="Interior del Audi TT con tapicería roja" loading="lazy"><figcaption>Interior del Audi TT con tapicería roja</figcaption></figure>
           <figure><img src="img/real_trabajo_bmw_interior.webp" alt="Interior de BMW en cuero blanco" loading="lazy"><figcaption>Interior de BMW en cuero blanco</figcaption></figure>
           <figure><img src="img/real_trabajo_audi_interior.webp" alt="Interior de Audi limpio y protegido" loading="lazy"><figcaption>Interior de Audi limpio y protegido</figcaption></figure>
           <figure><img src="img/real_trabajo_porsche_escudo.webp" alt="Escudo de Porsche detallado" loading="lazy"><figcaption>Escudo de Porsche detallado</figcaption></figure>
         </div>
         <p class="swipe-h">Desliza para ver más →</p>
-        <span class="pending">Pendiente: más fotos de trabajos</span>
       </section>
 
       <section data-tab="nosotros" data-o="4">
@@ -1740,6 +1767,7 @@ html:not(.show-pending) .pending { display: none !important; }
       <section data-tab="ubicacion" data-o="1">
         <h3 class="reveal"><small>Fernán Núñez · Córdoba</small>Dónde <b>estamos.</b></h3>
         <p class="addr">Ronda de las Erillas 62<br>14520 Fernán Núñez (Córdoba)</p>
+        <figure class="fachada"><img src="img/real_fachada.webp" alt="Fachada de Top Detail Garage, con el cartel sobre la puerta" loading="lazy"><figcaption>Busca el cartel de Top Detail sobre la puerta</figcaption></figure>
         <div class="map map-off" id="map" data-src="https://www.google.com/maps?q=Ronda+de+las+Erillas+62,+14520+Fern%C3%A1n+N%C3%BA%C3%B1ez,+C%C3%B3rdoba&amp;z=16&amp;output=embed">
           <button type="button" class="map-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><b>Ver el mapa</b><small>Al pulsar se carga Google Maps, que puede usar sus propias cookies.</small></button>
         </div>
