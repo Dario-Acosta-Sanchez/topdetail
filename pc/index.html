@@ -930,7 +930,16 @@ html:not(.show-pending) .pending { display: none !important; }
   font: 700 11px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
   background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18);
 }
-.isl-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.isl-x:focus-visible, .isl-y:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* Pregunta al entrar (2026-11-23): la demo solo sale si el cliente la pide */
+.isl-y { display: none; }
+.island.ask .isl-y {
+  display: block; flex: none; height: 34px; padding: 0 14px; cursor: pointer; border-radius: 999px;
+  font: 700 11px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: #fff;
+  background: var(--red); border: 1px solid rgba(255, 255, 255, .22);
+}
+.island.ask .isl-n, .island.ask::after { display: none; }
+.island.ask .isl-t { font-size: 13px; }
 .finger {
   position: absolute; z-index: 10; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; pointer-events: none; opacity: 0;
   background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .75), rgba(255, 255, 255, .3) 58%, rgba(255, 255, 255, .1));
@@ -2049,6 +2058,7 @@ body:has(.phone.loading) { overflow: hidden; }
     <div class="island" id="island" role="status" aria-live="polite" hidden>
       <span class="isl-n" id="isl-n"></span>
       <span class="isl-t" id="isl-t"></span>
+      <button class="isl-y" id="isl-y" type="button">Ver demo</button>
       <button class="isl-x" id="isl-x" type="button">Saltar</button>
     </div>
     <div class="finger" id="finger" aria-hidden="true"></div>
@@ -2921,7 +2931,7 @@ body:has(.phone.loading) { overflow: hidden; }
   } else document.querySelectorAll('.reveal').forEach(n => n.classList.add('in'));
   // La lista de opciones de los lados se ajusta a la altura real de la ficha
   if ('ResizeObserver' in window) new ResizeObserver(() => phone.style.setProperty('--hud-h', $('hud').offsetHeight + 'px')).observe($('hud'));
-  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (closeCesta()) return; if (demo) return endDemo(); if (!closeSheet()) goBack(); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (closeCesta()) return; if (demo) return endDemo(); if (asking) return closeAsk(); if (!closeSheet()) goBack(); });
   // Solo se navega con los botones: sin scroll ni gestos
   let sy = 0, wheelT;
   phone.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
@@ -3399,15 +3409,18 @@ body:has(.phone.loading) { overflow: hidden; }
   // ══ Tutorial guiado: como en un videojuego, la propia web enseña a usarla y luego te deja a ti ══
   // Un dedo toca los botones de verdad y la cápsula de abajo cuenta qué pasa. Unos 30 s, con tiempo para leer.
   // Lo corta cualquier toque real, la rueda, Escape o «Saltar». Lo que toca no cuenta para el WhatsApp.
-  const island = $('island'), islT = $('isl-t'), islN = $('isl-n'), finger = $('finger');
+  const island = $('island'), islT = $('isl-t'), islN = $('isl-n'), islX = $('isl-x'), finger = $('finger');
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const EASE = 'cubic-bezier(.32,.72,0,1)';
-  const live = () => { if (!demo || demo.stop) throw new Error('tutorial cortado'); };
+  // Cada tutorial tiene su ficha: si se corta (o empieza otro), el que estaba en marcha se para en su siguiente paso
+  let run = null;
+  const live = () => { if (!demo || demo.stop || demo !== run) throw new Error('tutorial cortado'); };
+  const nap = async ms => { await sleep(ms); live(); };
   let fpx = null, fpy = null, islTimer = 0;
   function say(t, k, n) {
     clearTimeout(islTimer);
     const first = island.hidden || island.classList.contains('out');
-    island.classList.remove('out');
+    island.classList.remove('out', 'ask'); islX.textContent = 'Saltar';
     island.classList.toggle('tip', !n);
     island.hidden = false;
     const w0 = first ? 0 : island.offsetWidth;
@@ -3449,77 +3462,102 @@ body:has(.phone.loading) { overflow: hidden; }
     while (!f()) { live(); if (performance.now() - t0 > max) break; await sleep(60); }
     live();
   }
-  // Sale la primera vez que se abre la web en cada pestaña del navegador; ?demo la fuerza y ?nodemo la quita
+  // Al entrar ya no arranca solo: la cápsula PREGUNTA si quieres verlo (una vez por pestaña).
+  // ?demo lo arranca directamente, ?nodemo (o ?x) no pregunta. Siempre está «Ver cómo funciona» en Nosotros.
   function wantDemo() {
     const s = location.search;
     if (/[?&]x\b/.test(s)) return false;
-    if (/[?&]demo\b/.test(s)) return true;
+    if (/[?&]demo\b/.test(s)) return 'run';
     if (/[?&]nodemo\b/.test(s)) return false;
     try { return !sessionStorage.getItem('td-demo'); } catch (e) { return true; }
   }
   function seenDemo() { try { sessionStorage.setItem('td-demo', '1'); } catch (e) {} }
-  // Con «reducir movimiento» activado no hay tutorial: solo una pista que se va sola
-  function hint() { say('Haz clic en Servicios'); islTimer = setTimeout(hideIsland, 3800); seenDemo(); }
+  let asking = false, askT0 = 0, askTimer = 0;
+  function askDemo() {
+    if (demo || asking || loading) return;
+    asking = true; askT0 = performance.now();
+    say('¿Quieres ver cómo funciona?');
+    island.classList.remove('tip'); island.classList.add('ask'); islX.textContent = 'No';
+    askTimer = setTimeout(closeAsk, 15000);   // si no contesta, se va sola
+  }
+  function closeAsk() {
+    if (!asking) return;
+    asking = false; clearTimeout(askTimer);
+    hideIsland(); seenDemo();
+  }
   async function runDemo() {
     if (demo || loading) return;
-    demo = { stop: false, t0: performance.now() }; tempo = .8;
+    if (asking) { asking = false; clearTimeout(askTimer); }
+    const me = demo = run = { stop: false, t0: performance.now() }; tempo = .8;
     const N = 6, READ = 1100;   // READ: lo que se deja leer cada mensaje antes de que el dedo se mueva
+    // Todos los mensajes pasan por live(): si el cliente ya lo ha cortado, no vuelve a salir la cápsula
+    const step = (t, k, n) => { live(); say(t, k, n); };
     try {
-      if (sheet.classList.contains('open')) { closeSheet(); await sleep(450); }
-      if (cat !== null || level !== 'home') { home(); await until(() => cat === null && !pending, 8000); await sleep(300); }
-      say('Haz clic en Servicios', 1, N);
-      await sleep(READ);
+      if (sheet.classList.contains('open')) { closeSheet(); await nap(450); }
+      if (cat !== null || level !== 'home') { home(); await until(() => cat === null && !pending, 8000); await nap(300); }
+      step('Haz clic en Servicios', 1, N);
+      await nap(READ);
       await tap($('serv-btn'));
-      await until(() => level === 'serv', 2000); await sleep(500);
-      say('Elige un servicio: el pulido, por ejemplo', 2, N);
-      await sleep(READ);
+      await until(() => level === 'serv', 2000); await nap(500);
+      step('Elige un servicio: el pulido, por ejemplo', 2, N);
+      await nap(READ);
       await tap(document.querySelector('#serv button[data-cat="pulido"]'), 700);
-      await until(() => cat === 'pulido' && !pending, 9000); await sleep(500);
+      await until(() => cat === 'pulido' && !pending, 9000); await nap(500);
       await tap(document.querySelector('#opt-l button[data-i="1"]'), 600);
       await until(() => opt === 1 && state === 'b', 9000);
-      say('Así trabaja la pulidora', 2, N);
+      step('Así trabaja la pulidora', 2, N);
       await until(() => abReady && !pending, 12000);
-      say('Compara el antes y el después', 3, N);
-      await sleep(READ);
-      await tap($('ab-a'), 700); await until(() => !pending, 4000); await sleep(900);
-      say('¿Te interesa? Añádelo a tu cita', 4, N);
-      await sleep(600);
+      step('Compara el antes y el después', 3, N);
+      await nap(READ);
+      await tap($('ab-a'), 700); await until(() => !pending, 4000); await nap(900);
+      step('¿Te interesa? Añádelo a tu cita', 4, N);
+      await nap(600);
       await moveTo($('add'), 700);
-      $('add').classList.add('pulse'); await sleep(1700); live(); $('add').classList.remove('pulse');
-      say('Aquí lo revisas todo antes de enviarlo', 4, N);
+      $('add').classList.add('pulse'); await nap(1700); $('add').classList.remove('pulse');
+      step('Aquí lo revisas todo antes de enviarlo', 4, N);
       await moveTo($('cita'), 700);
-      $('cita').classList.add('pulse'); await sleep(1500); live(); $('cita').classList.remove('pulse');
-      say('«Volver» te lleva al menú', 5, N);
-      await sleep(READ);
-      await tap($('back-btn'), 700); await until(() => cat === null && !pending, 5000); await sleep(700);
-      await tap($('back-btn'), 400); await until(() => level === 'home', 2000); await sleep(600);
-      say('Report, nosotros, contacto y ubicación', 6, N);
-      await sleep(700);
+      $('cita').classList.add('pulse'); await nap(1500); $('cita').classList.remove('pulse');
+      step('«Volver» te lleva al menú', 5, N);
+      await nap(READ);
+      await tap($('back-btn'), 700); await until(() => cat === null && !pending, 5000); await nap(700);
+      await tap($('back-btn'), 400); await until(() => level === 'home', 2000); await nap(600);
+      step('Report, nosotros, contacto y ubicación', 6, N);
+      await nap(700);
       await moveTo(document.querySelector('#menu [data-page="report"]'), 650);
-      await sleep(700); live();
+      await nap(700);
       await moveTo(document.querySelector('#menu .links'), 600);
-      $('menu').querySelector('.links').classList.add('pulse'); await sleep(1800); live();
-      say('Y abajo, toda la información y los precios', 6, N);
+      $('menu').querySelector('.links').classList.add('pulse'); await nap(1800);
+      step('Y abajo, toda la información y los precios', 6, N);
       await moveTo($('down'), 650);
-      $('down').classList.add('pulse'); await sleep(1700); live();
-      say('Ahora te toca a ti');
+      $('down').classList.add('pulse'); await nap(1700);
+      step('Ahora te toca a ti');
       finger.classList.remove('on');
-      await sleep(1600); live();
+      await nap(1600);
     } catch (e) { /* lo ha cortado el cliente */ }
-    endDemo();
+    if (run === me) endDemo();   // si ya ha empezado otro tutorial, no se toca
   }
+  // Recoge SIEMPRE el dedo y la cápsula, aunque el tutorial ya estuviera cortado (antes podía quedarse colgada)
   function endDemo() {
-    if (!demo) return;
-    demo.stop = true; demo = null; tempo = 1;
+    if (demo) demo.stop = true;
+    demo = null; run = null; tempo = 1;
     finger.classList.remove('on', 'tap'); fpx = fpy = null;
     document.querySelectorAll('.pulse').forEach(n => n.classList.remove('pulse'));
     hideIsland(); seenDemo();
   }
-  $('isl-x').onclick = endDemo;
+  islX.onclick = () => { if (asking) closeAsk(); else endDemo(); };
   $('tuto').onclick = () => { if (!demo) runDemo(); };
-  phone.addEventListener('pointerdown', e => { if (demo && e.isTrusted && !e.target.closest('#isl-x')) endDemo(); }, true);
+  $('isl-y').onclick = () => { closeAsk(); runDemo(); };
+  phone.addEventListener('pointerdown', e => {
+    if (!e.isTrusted || e.target.closest('#island')) return;
+    if (demo) endDemo();
+    else if (asking) closeAsk();   // si se pone a usar la web, la pregunta se retira
+  }, true);
   // La rueda también lo corta, salvo la inercia del gesto con el que se ha entrado
-  addEventListener('wheel', e => { if (demo && e.isTrusted && performance.now() > demo.t0 + 1600) endDemo(); }, { passive: true });
+  addEventListener('wheel', e => {
+    if (!e.isTrusted) return;
+    if (demo && performance.now() > demo.t0 + 1600) endDemo();
+    else if (asking && performance.now() > askT0 + 1600) closeAsk();
+  }, { passive: true });
   $('demo-btn').onclick = () => { scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(runDemo, 900); };
 
   // ── Pantalla de inicio: cuando todo está cargado se pide deslizar hacia arriba (o tocar) para empezar ──
@@ -3535,7 +3573,7 @@ body:has(.phone.loading) { overflow: hidden; }
       phone.classList.remove('loading');
       loading = false;
       paintInfo();
-      setTimeout(() => { if (wantDemo()) (reduce ? hint() : runDemo()); }, 850);
+      setTimeout(() => { const w = wantDemo(); if (w === 'run') runDemo(); else if (w) askDemo(); }, 850);
       phone.removeEventListener('touchstart', ts); phone.removeEventListener('touchmove', tm);
       removeEventListener('wheel', wh); removeEventListener('keydown', kd);
     };
