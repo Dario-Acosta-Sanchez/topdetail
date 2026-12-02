@@ -1852,8 +1852,8 @@ html:not(.show-pending) .pending { display: none !important; }
     extras: { label: 'Extras', groups: ['Interior', 'Exterior', 'Si hace falta'], serv: true, clip: 'extras', opts: [] },
     // Próximamente (17-11): se ve en acción, pero sin precio ni «A mi cita»
     barniz: { label: 'Restauración del barniz', head: 'Proceso', evo: true, serv: true, soon: true, opts: [
-      o('Barniz quemado', 'Inicio', 'El sol y los años *queman el barniz*: se cuartea, se pela y la pintura pierde su color.', '07-barniz_quemado', '07-barniz_quemado', 'barniz', { still: true }),
-      o('Lijado', 'Lijado', 'Lijamos hasta dejar una base *lisa y uniforme*, sin arañazos ni microarañazos.', '07-barniz_quemado', '07-barniz_lijado', 'barniz', { la: 'Quemado', lb: 'Lijado', fx: [['polish', '07-barniz_lijado']] }),
+      o('Barniz deteriorado', 'Inicio', 'Así llega el barniz: *sin brillo y matizado*, con marcas de cal, arañazos, microarañazos y excrementos de pájaro.', '07-barniz_quemado', '07-barniz_quemado', 'barniz', { still: true }),
+      o('Lijado', 'Lijado', 'Lijamos hasta dejar una base *lisa y uniforme*, sin arañazos ni microarañazos. Cuanto más fino el lijado, *más perfecto el acabado*: lo ajustamos a lo que busques.', '07-barniz_quemado', '07-barniz_lijado', 'barniz', { la: 'Deteriorado', lb: 'Lijado', fx: [['polish', '07-barniz_lijado']] }),
       o('Barniz nuevo', 'Barniz', 'Aplicamos *barniz nuevo* en capas finas: vuelve la profundidad del negro.', '07-barniz_lijado', '07-barniz_producto', 'barniz', { la: 'Lijado', lb: 'Barnizado', tr: 'curtain' }),
       o('Acabado final', 'Acabado', '*Brillo espejo* y acabado como recién pintado: el nuevo barniz tapa los desperfectos de la pintura, aumenta su micraje y protege el color y su brillo durante muchos más años.', '07-barniz_producto', '07-barniz_nuevo', 'barniz', { la: 'Barnizado', lb: 'Acabado', tr: 'shine' }),
     ]},
@@ -1922,6 +1922,7 @@ html:not(.show-pending) .pending { display: none !important; }
     'suciedad-extrema': ['Aspirado industrial', 'Inyección-extracción', 'Con suplemento'], 'pelo-de-perro': ['Cepillo de goma', 'Aspirado', 'Con suplemento'],
   };
   CATS.extras.opts.forEach(x => { const n = x.frame; if (XSPEC[n]) x.spec = XSPEC[n]; });
+  CATS.tintado.opts.forEach(x => { x.price = '*150 €* · homologadas ITV · garantía de 10 años'; });
   CATS.barniz.opts.forEach(x => { x.price = '*Próximamente* · pregúntanos por WhatsApp'; });
   // Lista sencilla de servicios del taller; go = sección e índice para verlo en acción (null: aún sin fotos)
   const xi = n => CATS.extras.opts.findIndex(x => x.frame === n);
@@ -1941,7 +1942,7 @@ html:not(.show-pending) .pending { display: none !important; }
       ['Cerámico 7 años · G-Finity CNT+', 'Coating de grafeno con 7 años de garantía.', ['ceramico', 2], 'Desde 150 €'],
       ['Mantenimiento del cerámico', 'Lavado exterior mensual y seguro + booster cada 6 meses o una vez al año.', 'packs', '20 € / lavado'],
     ]],
-    ['Tintado de lunas', [['Tintado de lunas traseras', 'Láminas del 50, 30 y 5 %.', ['tintado', 0]]]],
+    ['Tintado de lunas', [['Tintado de lunas traseras', 'Láminas del 50, 30 y 5 %, homologadas para la ITV y con 10 años de garantía.', ['tintado', 0], '150 €']]],
     ['Extras · interior', [
       ['Tapicería', 'Limpieza por inyección-extracción de asientos, moqueta y techo.', null],
       ['Ozono y malos olores', 'Acondicionamiento del habitáculo con eliminador de olores.', null],
@@ -1957,7 +1958,7 @@ html:not(.show-pending) .pending { display: none !important; }
       ['Pulido de negro piano', 'Pilares, molduras y consola, sin hologramas.', ['extras', xi('negro-piano')]],
       ['Cera rápida', 'Brillo húmedo y repelencia en minutos.', ['extras', xi('cera-rapida')]],
     ]],
-    ['Restauración del barniz', [['Restauración del barniz', 'Barniz quemado o pelado: lijado, barniz nuevo y pulido final.', ['barniz', 1], 'Próximamente']]],
+    ['Restauración del barniz', [['Restauración del barniz', 'Barniz sin brillo, con cal o arañazos: lijado, barniz nuevo y acabado como recién pintado.', ['barniz', 1], 'Próximamente']]],
     ['Top Detail Report™', [['Informe y seguimiento', 'Incluido en pulidos y cerámicos; en las limpiezas, opcional.', 'report', '+10 €'], ['Bonos de mantenimiento', 'Visitas periódicas con su registro en el informe.', 'packs']]],
   ];
   const $ = id => document.getElementById(id);
@@ -3435,7 +3436,7 @@ html:not(.show-pending) .pending { display: none !important; }
         { n: 'Mantenimiento', d: 'Lavado exterior al mes + booster.', p: 20, suf: '/ lavado', go: 'packs', ph: '04-ceramica_mantenimiento' },
       ] },
       { k: 'tintado', t: 'Tintado', ic: ICON['Tintado de lunas'], ph: '02-tintado_lunas_30', lead: 'Lunas traseras, a tu gusto.', it: [
-        { n: 'Lunas traseras', d: 'Lámina del 50, 30 o 5 %.', go: 'tintado:0', ph: '02-tintado_lunas_30' },
+        { n: 'Lunas traseras', d: 'Lámina del 50, 30 o 5 %, homologada ITV · 150 € · 10 años de garantía.', go: 'tintado:0', ph: '02-tintado_lunas_30' },
       ] },
       { k: 'extras', t: 'Extras', ic: EXTRA, ph: '05-extras_interior_cuero_despues', lead: 'El toque final, dentro y fuera.', it: [
         { n: 'Tapicería', g: 'Interior', d: 'Inyección-extracción de asientos, moqueta y techo.', ph: '05-extras_interior_suciedad-extrema_despues' },
@@ -3450,8 +3451,8 @@ html:not(.show-pending) .pending { display: none !important; }
         { n: 'Negro piano', g: 'Exterior', d: 'Pulido, sin hologramas.', go: e('negro-piano'), ph: '05-extras_carroceria_negro-piano_despues' },
         { n: 'Cera rápida', g: 'Exterior', d: 'Brillo húmedo en minutos.', go: e('cera-rapida'), ph: '05-extras_carroceria_cera-rapida_despues' },
       ] },
-      { k: 'barniz', t: 'Barniz', ic: ICON['Restauración del barniz'], ph: '07-barniz_nuevo', lead: 'Barniz quemado o pelado, como nuevo.', soon: true, it: [
-        { n: 'Restauración', d: 'Lijado, barniz nuevo y pulido final.', go: 'barniz:1', ph: '07-barniz_nuevo', soon: true },
+      { k: 'barniz', t: 'Barniz', ic: ICON['Restauración del barniz'], ph: '07-barniz_nuevo', lead: 'Barniz deteriorado, como recién pintado.', soon: true, it: [
+        { n: 'Restauración', d: 'Lijado, barniz nuevo y acabado como recién pintado.', go: 'barniz:1', ph: '07-barniz_nuevo', soon: true },
       ] },
       { k: 'report', t: 'Report™', ic: ICON['Top Detail Report™'], ph: '03-correccion_pintura_swirls', lead: 'El historial de tu coche, por escrito.', it: [
         { n: 'Informe y seguimiento', d: 'Incluido en pulidos y cerámicos. En limpiezas, opcional.', p: 10, pre: '+', go: 'report' },
