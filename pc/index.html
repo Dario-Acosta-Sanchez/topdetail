@@ -1729,6 +1729,7 @@ body:has(.phone.loading) { overflow: hidden; }
 #teoria > * { grid-column: 2; }
 #teoria > .theory-img { grid-column: 1; grid-row: 1 / span 6; aspect-ratio: 16 / 11; border-radius: 24px; margin: 0; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
 .land .packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 18px 0 0; padding: 0; overflow: visible; }
+.land #barniz-para .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .land .pack { padding: 30px 28px; border-radius: 20px; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s; }
 .land .pack:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.35); }
 .land .pack b { font: 600 25px/1.1 var(--display); text-transform: none; margin-bottom: 10px; }
@@ -2028,6 +2029,30 @@ body:has(.phone.loading) { overflow: hidden; }
         <span class="pending" style="margin-top:10px">Pendiente: precio del booster, bonos, tintado y extras</span>
       </section>
 
+      <section id="barniz-info" data-tab="barniz" data-o="1">
+        <h3 class="reveal"><small>Restauración del barniz</small>Más micras, <b>más protección.</b></h3>
+        <p class="reveal">Es un producto con el que <strong>restauramos el barniz</strong> y, a la vez, <strong>aumentamos su grosor</strong>: aporta muchísimas micras a la capa que protege la pintura.</p>
+        <p class="big reveal">Sin pintar el coche.<br>Más grosor de barniz.<br>Brillo que dura.</p>
+      </section>
+
+      <section id="barniz-para" data-tab="barniz" data-o="2">
+        <h3 class="reveal"><small>¿Para quién es?</small>Coches <b>ideales.</b></h3>
+        <div class="packs">
+          <div class="pack reveal"><b>Tu coche de diario, ya castigado</b><span>Está deteriorado pero <strong>no quieres gastarte lo que cuesta pintarlo entero</strong>. Es la opción más económica.</span><small>Más barato que pintar</small></div>
+          <div class="pack reveal"><b>Barniz quemado</b><span>Quitamos la capa <strong>«quemada»</strong> del barniz y la restauramos, <strong>sin necesidad de pintar</strong>.</span><small>Sin repintar</small></div>
+          <div class="pack reveal"><b>Coches nuevos</b><span>En los últimos 30 años las marcas han ido bajando, década a década, el <strong>grosor de la pintura</strong>, y la dejan muy frágil. Pasa en las marcas chinas y también en las de siempre, como Audi o Volkswagen. Aumentamos esa capa para <strong>frenar el daño del paso del tiempo</strong>, de forma económica y segura.</span><small>Protección desde el principio</small></div>
+          <div class="pack reveal"><b>Clásicos con pintura monocapa</b><span>Pierden el brillo y pulirlos solo lo arreglaba un tiempo. Los <strong>convertimos en bicapa</strong> para que el brillo no se vaya.</span><small>De monocapa a bicapa</small></div>
+        </div>
+      </section>
+
+      <section id="barniz-clasicos" data-tab="barniz" data-o="3">
+        <h3 class="reveal"><small>Clásicos</small>De monocapa <b>a bicapa.</b></h3>
+        <p class="reveal">En una pintura <strong>monocapa</strong>, el color y el barniz van en la misma fórmula. Con los años pierde el brillo, y la solución de siempre era pulirla, pero al tiempo <strong>volvía a estar igual</strong>.</p>
+        <p class="reveal">Con este tratamiento aplicamos el barniz <strong>encima de esa monocapa</strong> y la convertimos en <strong>bicapa</strong>. El resultado: el color recupera el brillo <strong>y ya no se le va con el tiempo</strong>.</p>
+        <p class="motto reveal">Tu pintura, como recién pintada. <b>Sin pintarla.</b></p>
+        <p class="note reveal">Servicio <strong>próximamente</strong>. Si te interesa, pregúntanos por WhatsApp.</p>
+      </section>
+
       <section id="report" data-tab="report" data-o="1">
         <p class="claim sm">Más que una limpieza.<br><span class="k">Un historial estético para tu vehículo.</span></p>
         <p>Cada vehículo recibe un <strong>diagnóstico estético profesional</strong> y pasa a formar parte de nuestro sistema exclusivo de seguimiento.</p>
@@ -2116,7 +2141,7 @@ body:has(.phone.loading) { overflow: hidden; }
 
 <nav class="lnav" id="lnav" aria-label="Secciones">
   <a class="lg" href="#" aria-label="Volver arriba"><img src="pc/img/logo-v6.svg?v=4" alt="Top Detail Garage"></a>
-  <a class="l" href="#tp-precios">Servicios</a><a class="l" href="#tp-detallado">Limpieza</a><a class="l" href="#tp-pulido">Pulido</a><a class="l" href="#tp-ceramico">Cerámico</a><a class="l" href="#tp-report">Report</a><a class="l" href="#tp-nosotros">Nosotros</a><a class="l" href="#tp-contacto">Contacto</a><a class="l" href="#tp-ubicacion">Ubicación</a>
+  <a class="l" href="#tp-precios">Servicios</a><a class="l" href="#tp-detallado">Limpieza</a><a class="l" href="#tp-pulido">Pulido</a><a class="l" href="#tp-ceramico">Cerámico</a><a class="l" href="#tp-barniz">Barniz</a><a class="l" href="#tp-report">Report</a><a class="l" href="#tp-nosotros">Nosotros</a><a class="l" href="#tp-contacto">Contacto</a><a class="l" href="#tp-ubicacion">Ubicación</a>
   <span class="sp"></span>
   <button class="wa" type="button" data-cesta aria-haspopup="dialog">Ver mi cita<b class="n" hidden></b></button>
 </nav>
@@ -2179,7 +2204,7 @@ body:has(.phone.loading) { overflow: hidden; }
   // Premium e integral: después del exterior, la animación sigue por el interior (cada paso, su antes y su después)
   const INT = n => ({ n: n[0].toUpperCase() + n.slice(1), a: `06-limpieza_int_${n}_antes`, b: `06-limpieza_int_${n}_despues`, frame: 'int-' + n });
   CATS.limpieza.opts.forEach((x, k) => { if (k) x.tour = [{ n: 'Exterior', a: x.a, b: x.b, frame: x.frame }, ...(k === 1 ? ['asientos', 'puertas'] : ['asientos', 'puertas', 'suelo', 'techo']).map(INT)]; });
-  CATS.limpieza.page = 'detallado'; CATS.pulido.page = 'pulido'; CATS.ceramico.page = 'ceramico'; CATS.extras.page = 'precios'; CATS.tintado.page = 'precios'; CATS.barniz.page = 'precios';
+  CATS.limpieza.page = 'detallado'; CATS.pulido.page = 'pulido'; CATS.ceramico.page = 'ceramico'; CATS.extras.page = 'precios'; CATS.tintado.page = 'precios'; CATS.barniz.page = 'barniz';
   const ZONA = { interior: 'Interior', cristales: 'Cristales', motor: 'Motor', ruedas: 'Ruedas', carroceria: 'Carrocería' };
   // fam: opciones que van juntas en un solo botón (Cuero: nutrición y coating; Hidratación: neumáticos, pasos de rueda y gomas)
   const FAM = { cuero: 'Cuero', hidra: 'Hidratación' };
@@ -2635,7 +2660,7 @@ body:has(.phone.loading) { overflow: hidden; }
   // Título: texto en blanco y las palabras clave en rojo
   const PREF = { limpieza: 'Limpieza', tintado: 'Tintado' };
   const PAGES = { nosotros: 'Sobre <span class="k">nosotros</span>', precios: 'Servicios y <span class="k">precios</span>', detallado: '<span class="k">Limpieza</span>',
-    pulido: '<span class="k">Pulido</span>', ceramico: '<span class="k">Cerámico</span>', report: 'Top Detail <span class="k">Report™</span>',
+    pulido: '<span class="k">Pulido</span>', ceramico: '<span class="k">Cerámico</span>', barniz: 'Restauración del <span class="k">barniz</span>', report: 'Top Detail <span class="k">Report™</span>',
     contacto: '<span class="k">Contacto</span>', ubicacion: '<span class="k">Ubicación</span>' };
   const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const rich = t => esc(t).replace(/\*(.+?)\*/g, '<strong class="k">$1</strong>');
@@ -2786,7 +2811,7 @@ body:has(.phone.loading) { overflow: hidden; }
     pn.hidden = false; panels[t] = pn;
     [...sheet.querySelectorAll(`:scope > [data-tab="${t}"]`)].sort((x, y) => x.dataset.o - y.dataset.o).forEach(n => pn.append(n));
   });
-  ['precios', 'detallado', 'pulido', 'ceramico', 'report', 'nosotros', 'contacto', 'ubicacion'].forEach((t, k) => {
+  ['precios', 'detallado', 'pulido', 'ceramico', 'barniz', 'report', 'nosotros', 'contacto', 'ubicacion'].forEach((t, k) => {
     const h = document.createElement('header'); h.className = 'land-h';
     h.innerHTML = `<span class="land-n">${String(k + 1).padStart(2, '0')}</span><h2>${PAGES[t]}</h2>`;
     panels[t].prepend(h); $('land').append(panels[t]);
